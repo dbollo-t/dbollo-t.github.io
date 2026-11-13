@@ -1,0 +1,139 @@
+{{ define "sidebar" }}{{ end }}
+{{ define "main" }}
+<div class="tc">
+<style>
+.tc{--navy:#102d46;--ink:#23323e;--gold:#937237;--paper:#f5f3ee;--muted:#52616c;--line:#d9dfe2;margin:-25px;color:var(--ink);font-family:inherit;font-size:1.0625rem;line-height:1.7}
+.tc *{box-sizing:border-box}
+.tc img{display:block;max-width:100%;height:auto}
+.tc h2,.tc h3{color:var(--navy);font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;letter-spacing:-.02em}
+.tc h2{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.15}
+.tc h3{font-size:1.5rem;line-height:1.25}
+.tc p{margin:0}
+.tc p+p{margin-top:1em}
+.tc a{color:inherit;text-underline-offset:.2em}
+.tc a:hover{color:var(--gold)}
+.tc-eyebrow{color:var(--gold);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.tc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tc-wrap{width:min(100% - 56px,1000px);margin-inline:auto}
+.tc-hero{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.tc-hero-copy{padding:48px clamp(24px,4vw,60px) 52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.tc-emblem{width:min(100%,430px);margin:14px 0 18px}
+.tc-hero h2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:18px}
+.tc-hero-copy>p:not(.tc-eyebrow){max-width:460px}
+.tc-hero-photo{height:100%;min-height:520px;object-fit:cover;object-position:37% center;width:100%}
+.tc-actions{margin-top:26px}
+.tc-button{display:inline-block;padding:12px 24px;background:var(--navy);color:#fff;text-decoration:none;font-size:.9rem;font-weight:650;border:1px solid var(--navy)}
+.tc-button:hover{background:#214861;color:#fff}
+.tc-intro{padding:70px 0}
+.tc-intro .tc-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.tc-intro h2{margin-top:12px}
+.tc-history{font-size:.82rem;color:var(--muted);margin-top:20px!important}
+.tc-program{background:var(--paper);padding:70px 0}
+.tc-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:38px}
+.tc-head h2{margin-top:12px;max-width:600px}
+.tc-head>p{font-size:.9rem;max-width:280px;color:var(--muted);margin:0}
+.tc-event{display:grid;grid-template-columns:64px 250px 1fr;gap:20px;padding:28px 0;border-top:1px solid #c9cecd}
+.tc-event:last-of-type{border-bottom:1px solid #c9cecd}
+.tc-num{font-family:Georgia,serif;font-size:2.3rem;color:var(--gold);line-height:1.1}
+.tc-meta{margin-top:10px;font-weight:650;font-size:.9rem;color:var(--navy)}
+.tc-status{font-size:.78rem;color:var(--muted);margin-top:7px}
+.tc-event-body p{font-size:.98rem}
+.tc-note{font-size:.82rem;color:var(--muted);margin-top:24px;max-width:850px}
+.tc-road{margin:0;background:var(--navy)}
+.tc-road img{width:100%;max-height:560px;object-fit:cover;object-position:center 62%}
+.tc-road figcaption .tc-wrap{color:#fff;padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.tc-road strong{font-family:Georgia,serif;font-size:1.6rem;font-weight:400}
+.tc-road span{font-size:.82rem;color:#d0dce5;max-width:360px}
+.tc-community{padding:72px 0}
+.tc-community .tc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.tc-community h2{margin:12px 0 18px}
+.tc-community p{font-size:.98rem}
+.tc-facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
+.tc-facts strong{font-family:Georgia,serif;font-size:2.6rem;color:var(--navy);display:block;line-height:1}
+.tc-facts span{font-size:.82rem;color:var(--muted);display:block;margin-top:8px}
+.tc-aside{border-left:1px solid var(--line);padding-left:38px}
+.tc-aside h3{margin-bottom:16px}
+.tc-aside .tc-sub{margin-top:28px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.tc-contact{background:var(--navy);color:#fff;padding:56px 0}
+.tc-contact .tc-wrap{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.tc-contact h2{color:#fff;margin-bottom:14px}
+.tc-contact p{max-width:600px;color:#d9e4eb;font-size:.98rem}
+.tc-contact a{white-space:nowrap;color:#fff;font-weight:650;font-size:1.02rem}
+@media(max-width:900px){
+.tc{margin:-20px}
+.tc-intro .tc-wrap,.tc-community .tc-wrap{grid-template-columns:1fr;gap:34px}
+.tc-event{grid-template-columns:44px 200px 1fr;gap:14px}
+.tc-aside{border-left:0;border-top:1px solid var(--line);padding:30px 0 0;margin-top:20px}
+.tc-contact .tc-wrap{flex-direction:column;align-items:flex-start;gap:20px}
+}
+@media(max-width:700px){
+.tc-hero{grid-template-columns:1fr}
+.tc-hero-photo{min-height:0;height:300px}
+.tc-head{display:block}
+.tc-head>p{margin-top:16px;max-width:none}
+.tc-event{grid-template-columns:34px 1fr;gap:10px}
+.tc-event-body{grid-column:2}
+.tc-facts strong{font-size:2.2rem}
+.tc-road figcaption .tc-wrap{display:block}
+.tc-road span{display:block;margin-top:12px;max-width:none}
+}
+</style>
+
+ <section class="tc-hero" aria-labelledby="tc-titulo">
+  <div class="tc-hero-copy">
+   <p class="tc-eyebrow">Una celebración del Primer Club del Ford T de Argentina</p>
+   <h1 id="tc-titulo" class="tc-sr">Todos Centenarios 2027</h1>
+   <img class="tc-emblem" src="/images/todos-centenarios/emblema.webp" alt="Todos Centenarios · Ford T · 2027. Un Ford T sobre el número cien, con ruedas de rayos en sus ceros." width="1536" height="1024" fetchpriority="high">
+   <h2>Un siglo en marcha.</h2>
+   <p>En 2027, hasta los Ford T más jóvenes de nuestra comunidad alcanzarán los cien años. Queremos celebrarlo como mejor sabemos hacerlo, poniendo los autos en marcha y reuniéndonos para compartir el camino.</p>
+   <div class="tc-actions"><a class="tc-button" href="#programa">Conocé el programa</a></div>
+  </div>
+  <img class="tc-hero-photo" src="/images/todos-centenarios/hero.webp" alt="Fila de Ford T del Club, con sus radiadores y ruedas alineados frente a un edificio histórico" width="2048" height="1536" fetchpriority="high">
+ </section>
+
+ <section class="tc-intro" id="centenario" aria-labelledby="tc-centenario-titulo">
+  <div class="tc-wrap">
+   <div><p class="tc-eyebrow">1927 · 2027</p><h2 id="tc-centenario-titulo">La historia continúa<br>en nuestros caminos.</h2></div>
+   <div class="tc-copy">
+    <p>El <strong>26 de mayo de 1927</strong>, Henry y Edsel Ford condujeron el Ford número <strong>15.000.000</strong> fuera de la línea de montaje de Highland Park. Aquel auto fue designado por la empresa como el último ceremonial del Modelo T.</p>
+    <p>Cien años después, celebramos el trabajo de quienes conservan estos vehículos, los restauran y transmiten los conocimientos que permiten seguir usándolos.</p>
+    <p>Durante treinta ediciones, nuestro Encuentro Internacional se realizó en torno al <strong>1.º de octubre</strong>, recordando la presentación del Modelo T en 1908. <strong>Por única vez, el XXXI Encuentro se traslada a mayo</strong> para conmemorar el centenario de aquella despedida de Highland Park.</p>
+    <p class="tc-history">Referencia histórica del aniversario · <a href="https://www.thehenryford.org/collections/explore/artifact/212759">Colección del museo The Henry Ford</a></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="tc-program" id="programa" aria-labelledby="tc-programa-titulo">
+  <div class="tc-wrap">
+   <div class="tc-head"><div><p class="tc-eyebrow">Programa anual de celebraciones</p><h2 id="tc-programa-titulo">Tres citas para<br>celebrar juntos.</h2></div><p>El Encuentro será nuestra actividad central. Las participaciones en Recoleta–Tigre y Autoclásica están en gestión con sus organizadores.</p></div>
+   <article class="tc-event"><span class="tc-num" aria-hidden="true">01</span><div><h3>XXXI Encuentro<br>Internacional del Ford T</h3><p class="tc-meta"><time datetime="2027-05-21">21</time> al <time datetime="2027-05-25">25 de mayo de 2027</time></p><p class="tc-status">Destino previsto · Villa General Belgrano, Córdoba</p></div>
+    <div class="tc-event-body"><p>El encuentro entre los autos, sus propietarios y las familias será el corazón de Todos Centenarios. Proyectamos caravanas, exhibiciones y momentos para compartir historias y conocimientos.</p><p>Solicitamos realizar la concentración y partida desde el <strong>Cabildo de la ciudad de Córdoba</strong>, con destino a Villa General Belgrano. La salida está sujeta a autorización. La sede hotelera y el recorrido definitivo están por confirmar.</p></div>
+   </article>
+   <article class="tc-event"><span class="tc-num" aria-hidden="true">02</span><div><h3>Gran Premio<br>Recoleta–Tigre</h3><p class="tc-meta">Mayo de 2027 · Período estimado</p><p class="tc-status">Fecha y participación por confirmar</p></div>
+    <div class="tc-event-body"><p>Queremos compartir esta conmemoración en una de las citas de referencia del automovilismo histórico, con una representación de Ford T que muestre en el camino el resultado de su conservación.</p><p>Estamos gestionando nuestra participación ante el <strong>Club de Automóviles Clásicos de la República Argentina</strong>, de acuerdo con los criterios de selección y las condiciones de la prueba.</p></div>
+   </article>
+   <article class="tc-event"><span class="tc-num" aria-hidden="true">03</span><div><h3>Autoclásica</h3><p class="tc-meta">Octubre de 2027 · Período estimado</p><p class="tc-status">Fecha y participación por confirmar</p></div>
+    <div class="tc-event-body"><p>Buscamos integrar el centenario a la exposición mediante una selección de ejemplares que permita apreciar la evolución del Modelo T y las historias de quienes lo mantienen en funcionamiento.</p><p>La presencia conmemorativa se está gestionando con el <strong>Club de Automóviles Clásicos de la República Argentina</strong>, organizador de la muestra.</p></div>
+   </article>
+   <p class="tc-note">Programa preliminar. Mayo y octubre son referencias de planificación basadas en las ediciones recientes de Recoleta–Tigre y Autoclásica. Las fechas definitivas de ambos eventos serán las que comuniquen sus organizadores.</p>
+  </div>
+ </section>
+
+ <figure class="tc-road"><img src="/images/todos-centenarios/camino.webp" loading="lazy" alt="Caravana de Ford T del Club circulando por un camino arbolado" width="2048" height="1365"><figcaption><div class="tc-wrap"><strong>La mejor manera de conservarlos<br>también es hacerlos andar.</strong><span>Autos y fotografías del archivo del Primer Club del Ford T de Argentina.</span></div></figcaption></figure>
+
+ <section class="tc-community" id="club" aria-labelledby="tc-club-titulo">
+  <div class="tc-wrap">
+   <div>
+    <p class="tc-eyebrow">Desde Córdoba, desde 1996</p><h2 id="tc-club-titulo">Los autos nos reúnen.<br>Las familias nos acompañan.</h2>
+    <p>El Primer Club del Ford T de Argentina nació en Córdoba en 1996 y se constituyó como asociación civil sin fines de lucro en 2001. Nos dedicamos a recuperar, preservar y restaurar los Ford Modelo T, mantenerlos en uso y transmitir su historia.</p>
+    <div class="tc-facts"><div><strong>30</strong><span>Encuentros Internacionales consecutivos, de 1997 a 2026</span></div><div><strong>63</strong><span>Socios activos y una comunidad de más de 240 inactivos y simpatizantes</span></div></div>
+   </div>
+   <div class="tc-aside"><h3>Una comunidad que supera las distancias.</h3><p>Tenemos integrantes desde <strong>Jujuy hasta Río Gallegos</strong>, así como en <strong>Uruguay, Paraguay, Chile, Brasil y España</strong>. Las distancias llevan a muchas familias a dosificar su asistencia a los encuentros, mientras mantienen sus vínculos con el Club.</p><p>Desde el primer Encuentro en La Falda en 1997 hasta la trigésima edición en Miramar de Ansenuza en 2026, sostuvimos una convocatoria cada año. En 2020 y 2021 nos encontramos de manera virtual.</p><p><a href="/encuentros/">Recorré la historia de nuestros encuentros ↗</a></p><p class="tc-sub">Una celebración compartida</p><p>Estamos gestionando el acompañamiento de <strong>Ford Argentina</strong> y la participación institucional en los eventos del Club de Automóviles Clásicos. Compartiremos las novedades a medida que se concreten.</p></div>
+  </div>
+ </section>
+
+ <section class="tc-contact" id="contacto" aria-labelledby="tc-contacto-titulo">
+  <div class="tc-wrap"><div><h2 id="tc-contacto-titulo">Sigamos haciendo historia.</h2><p>Para consultar por el programa, acercar una propuesta o conocer las actividades del Club, escribinos.</p></div><a href="mailto:info@fordt.org.ar">info@fordt.org.ar ↗</a></div>
+ </section>
+</div>
+{{ end }}
