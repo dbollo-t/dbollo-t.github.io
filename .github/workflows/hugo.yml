@@ -22,7 +22,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.172.0'
       - name: Download Mainroad theme
         run: git clone https://github.com/Vimux/Mainroad themes/mainroad
       - name: Build

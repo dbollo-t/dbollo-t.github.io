@@ -15,7 +15,7 @@
     </p>
     <div id="caravanas-mapa" class="encuentros-mapa"></div>
     <ul id="caravanas-leyenda" class="caravanas-leyenda"></ul>
-    <script id="caravanas-mapa-data" type="application/json">{{ .Site.Data.caravanas | jsonify | safeJS }}</script>
+    <script id="caravanas-mapa-data" type="application/json">{{ hugo.Data.caravanas | jsonify | safeJS }}</script>
   </article>
 
   <div class="main__content">

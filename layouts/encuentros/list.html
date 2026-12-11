@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $sedes := .Site.Data.sedes }}
+{{ $sedes := hugo.Data.sedes }}
 {{ $items := slice }}
 {{ range (sort .RegularPages ".Params.anio" "asc") }}
   {{ $page := . }}

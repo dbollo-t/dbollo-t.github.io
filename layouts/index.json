@@ -38,7 +38,7 @@
 
 {{- /* Candidatas: lo que Hugo recorre normalmente... */ -}}
 {{- $candidatas := slice -}}
-{{- range site.AllPages -}}
+{{- range site.Pages -}}
   {{- if in (slice "page" "section" "home") .Kind -}}{{- $candidatas = $candidatas | append . -}}{{- end -}}
 {{- end -}}
 
