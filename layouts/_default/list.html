@@ -30,7 +30,7 @@
   <article class="post">
     <header class="post__header">
       <h2 class="post__title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
-      <div class="post__meta">{{ .Date.Format "2 January, 2006" }}</div>
+      {{ if in .Site.Params.mainSections .Section }}<div class="post__meta">{{ .Date.Format "2 January, 2006" }}</div>{{ end }}
     </header>
     {{ with .Summary }}<p>{{ . }}</p>{{ end }}
     <div class="list__footer clearfix">
